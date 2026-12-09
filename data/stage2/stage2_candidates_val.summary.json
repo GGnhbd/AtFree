@@ -1,0 +1,23 @@
+{
+  "split_name": "val",
+  "input_jsonl": "data/stage1/grouped_stage1_top07_val.jsonl",
+  "output_jsonl": "data/stage2/stage2_candidates_val.jsonl",
+  "input_rows": 6500,
+  "rows_with_candidates": 6500,
+  "candidate_rows": 162055,
+  "selection_steps": 46228,
+  "positive_target_keep": 46228,
+  "negative_target_keep": 115827,
+  "bad_steps_without_single_positive": 0,
+  "avg_candidates_per_step": 3.5055594012286924,
+  "candidate_type_counts": {
+    "single": 94362,
+    "sliding": 67693
+  },
+  "window_len_counts": {
+    "1": 94362,
+    "3": 20194,
+    "2": 43574,
+    "4": 3925
+  }
+}

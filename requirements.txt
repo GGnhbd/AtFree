@@ -1,0 +1,22 @@
+# Main evaluator and preprocessing dependencies. See README for PyTorch/CUDA.
+-r requirements-core.txt
+torch==2.5.1
+transformers==5.12.1
+accelerate==1.14.0
+datasets==4.8.5
+pyarrow==24.0.0
+sentencepiece==0.2.1
+tokenizers==0.22.2
+jieba==0.42.1
+nltk==3.9.4
+rouge==1.0.1
+rouge-score==0.1.2
+rouge-chinese==1.0.3
+fuzzywuzzy==0.18.0
+python-Levenshtein==0.27.3
+safetensors==0.7.0
+pandas==2.3.3
+matplotlib==3.10.9
+tqdm==4.67.3
+# Optional backends (install separately): flash-attn, bitsandbytes, llmlingua,
+# sentence-transformers, and upstream RAM/Bergen/SnapKV/StreamingLLM dependencies.

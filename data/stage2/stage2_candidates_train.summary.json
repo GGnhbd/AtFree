@@ -1,0 +1,23 @@
+{
+  "split_name": "train",
+  "input_jsonl": "data/stage1/grouped_stage1_top07_train.jsonl",
+  "output_jsonl": "data/stage2/stage2_candidates_train.jsonl",
+  "input_rows": 26408,
+  "rows_with_candidates": 26408,
+  "candidate_rows": 631998,
+  "selection_steps": 174796,
+  "positive_target_keep": 174796,
+  "negative_target_keep": 457202,
+  "bad_steps_without_single_positive": 0,
+  "avg_candidates_per_step": 3.6156319366575893,
+  "candidate_type_counts": {
+    "sliding": 273579,
+    "single": 358419
+  },
+  "window_len_counts": {
+    "3": 83923,
+    "2": 172212,
+    "1": 358419,
+    "4": 17444
+  }
+}

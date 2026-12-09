@@ -1,0 +1,193 @@
+% =============================================================
+% main_table_retrieval_aaai.tex  —  AAAI-friendly Table 1: Mixed Tasks
+% Datasets: HotpotQA | MuSiQue | MultiFieldQA | TriviaQA | 2WikiMQA | SAMSum
+% ALL VALUES from raw summary.json using avg_end_to_end_ttft_s
+% Table entries are representative evaluated operating points from method-specific schedules
+% Bold TTFT-S only; F1 values are not bolded by rule
+% Neutral artifact-supported exclusion: no populated Llama-3.1-8B SAMSum cell is reported in this table
+% Required in preamble: \usepackage{booktabs,multirow,graphicx,xcolor,colortbl}
+% =============================================================
+\begin{table*}[t]
+  \centering
+  \begingroup
+  \setlength{\fboxsep}{1.2pt}
+  \newcommand{\scorebox}[1]{\colorbox{gray!15}{\strut #1}}
+  \setlength{\tabcolsep}{2.2pt}
+  \fontsize{8.5}{10}\selectfont
+  
+  
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll rr rr rr rr rr rr@{}}
+  \toprule
+  & & \multicolumn{2}{c}{\textbf{HotpotQA}$^\ddagger$}
+    & \multicolumn{2}{c}{\textbf{MuSiQue}$^\ddagger$}
+    & \multicolumn{2}{c}{\textbf{MultiFieldQA\_en}}
+    & \multicolumn{2}{c}{\textbf{TriviaQA}}
+    & \multicolumn{2}{c}{\textbf{2WikiMQA}$^\ddagger$}
+    & \multicolumn{2}{c}{\textbf{SAMSum}} \\
+  \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+  \cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}
+  \textbf{Model} & \textbf{Method}
+    & TTFT-S & F1  & TTFT-S & F1  & TTFT-S & F1
+    & TTFT-S & F1  & TTFT-S & F1  & TTFT-S & R-L \\
+  \midrule
+  % ── Qwen3-8B ──────────────────────────────────────────────────────
+  \multirow{7}{*}{\rotatebox[origin=c]{90}{\textbf{Qwen3-8B}}}
+  & Full Prompt
+    & 1.00$\times$ & \scorebox{60.6}
+    & 1.00$\times$ & \scorebox{35.1}
+    & 1.00$\times$ & \scorebox{54.9}
+    & 1.00$\times$ & \scorebox{88.1}
+    & 1.00$\times$ & \scorebox{45.5}
+    & 1.00$\times$ & \scorebox{36.5} \\
+  & BGE
+    & 2.11$\times$ & \scorebox{59.7}
+    & \textbf{2.46}$\times$ & \scorebox{34.4}
+    & 1.56$\times$ & \scorebox{55.0}
+    & 2.09$\times$ & \scorebox{85.9}
+    & 1.72$\times$ & \scorebox{44.9}
+    & 1.43$\times$ & \scorebox{35.4} \\
+  & LLMLingua-2
+    & 0.98$\times$ & \scorebox{60.5}
+    & 1.12$\times$ & \scorebox{34.1}
+    & 0.96$\times$ & \scorebox{55.5}
+    & 2.52$\times$ & \scorebox{86.5}
+    & 1.06$\times$ & \scorebox{43.4}
+    & 1.13$\times$ & \scorebox{34.7} \\
+  & LongLLMLingua
+    & 0.48$\times$ & \scorebox{60.3}
+    & 0.50$\times$ & \scorebox{35.0}
+    & ---$^\S$ & ---$^\S$
+    & 0.86$\times$ & \scorebox{86.1}
+    & 0.48$\times$ & \scorebox{43.7}
+    & 0.49$\times$ & \scorebox{34.7} \\
+  & SnapKV
+    & 1.05$\times$ & \scorebox{60.7}
+    & 1.03$\times$ & \scorebox{35.1}
+    & 1.05$\times$ & \scorebox{55.1}
+    & 1.03$\times$ & \scorebox{87.8}
+    & 1.03$\times$ & \scorebox{45.1}
+    & 1.02$\times$ & \scorebox{35.2} \\
+  & StreamingLLM
+    & 1.09$\times$ & \scorebox{59.2}
+    & 1.07$\times$ & \scorebox{34.8}
+    & 1.14$\times$ & \scorebox{52.4}
+    & 1.10$\times$ & \scorebox{86.0}
+    & 1.15$\times$ & \scorebox{43.8}
+    & 1.11$\times$ & \scorebox{34.9} \\
+  & \textbf{AtFree (Ours)}
+    & \textbf{2.67}$\times$ & \scorebox{61.0}
+    & 2.45$\times$           & \scorebox{34.1}
+    & \textbf{1.87}$\times$ & \scorebox{54.0}
+    & \textbf{4.17}$\times$ & \scorebox{86.8}
+    & \textbf{1.93}$\times$ & \scorebox{44.1}
+    & \textbf{3.36}$\times$ & \scorebox{34.8} \\
+  \midrule
+  % ── Llama-3.1-8B ──────────────────────────────────────────────────
+  \multirow{7}{*}{\rotatebox[origin=c]{90}{\textbf{Llama-3.1-8B}}}
+  & Full Prompt
+    & 1.00$\times$ & \scorebox{55.4}
+    & 1.00$\times$ & \scorebox{31.3}
+    & 1.00$\times$ & \scorebox{56.2}
+    & 1.00$\times$ & \scorebox{89.9}
+    & 1.00$\times$ & \scorebox{47.1}
+    & ---$^\dagger$ & ---$^\dagger$ \\
+  & BGE
+    & 1.73$\times$ & \scorebox{55.5}
+    & 1.78$\times$ & \scorebox{30.2}
+    & 1.36$\times$ & \scorebox{55.2}
+    & 2.12$\times$ & \scorebox{88.9}
+    & 1.28$\times$ & \scorebox{47.5}
+    & ---$^\dagger$ & ---$^\dagger$ \\
+  & LLMLingua-2
+    & 0.99$\times$ & \scorebox{53.8}
+    & 1.01$\times$ & \scorebox{30.1}
+    & 1.00$\times$ & \scorebox{55.2}
+    & 2.10$\times$ & \scorebox{88.0}
+    & 0.92$\times$ & \scorebox{45.3}
+    & ---$^\dagger$ & ---$^\dagger$ \\
+  & LongLLMLingua
+    & 0.45$\times$ & \scorebox{55.6}
+    & 0.45$\times$ & \scorebox{31.0}
+    & 0.44$\times$ & \scorebox{54.8}
+    & 0.62$\times$ & \scorebox{89.6}
+    & 0.45$\times$ & \scorebox{45.7}
+    & ---$^\dagger$ & ---$^\dagger$ \\
+  & SnapKV
+    & 0.59$\times$ & \scorebox{55.1}
+    & 0.57$\times$ & \scorebox{30.9}
+    & ---$^\S$ & ---$^\S$
+    & 0.59$\times$ & \scorebox{89.9}
+    & ---$^\S$ & ---$^\S$
+    & ---$^\dagger$ & ---$^\dagger$ \\
+  & StreamingLLM
+    & 1.06$\times$ & \scorebox{55.0}
+    & 1.05$\times$ & \scorebox{30.2}
+    & 1.10$\times$ & \scorebox{55.3}
+    & 1.08$\times$ & \scorebox{89.4}
+    & 1.08$\times$ & \scorebox{44.9}
+    & ---$^\dagger$ & ---$^\dagger$ \\
+  & \textbf{AtFree (Ours)}
+    & \textbf{2.03}$\times$ & \scorebox{56.0}
+    & \textbf{3.40}$\times$ & \scorebox{30.0}
+    & \textbf{1.51}$\times$ & \scorebox{55.0}
+    & \textbf{2.88}$\times$ & \scorebox{89.5}
+    & \textbf{1.73}$\times$ & \scorebox{47.4}
+    & ---$^\dagger$ & ---$^\dagger$ \\
+  \midrule
+  % ── Mistral-7B ────────────────────────────────────────────────────
+  \multirow{7}{*}{\rotatebox[origin=c]{90}{\textbf{Mistral-7B}}}
+  & Full Prompt
+    & 1.00$\times$ & \scorebox{50.2}
+    & 1.00$\times$ & \scorebox{26.8}
+    & 1.00$\times$ & \scorebox{50.9}
+    & 1.00$\times$ & \scorebox{87.6}
+    & 1.00$\times$ & \scorebox{36.0}
+    & 1.00$\times$ & \scorebox{24.2} \\
+  & BGE
+    & 1.83$\times$ & \scorebox{47.9}
+    & 1.70$\times$ & \scorebox{26.6}
+    & 1.61$\times$ & \scorebox{51.0}
+    & 2.18$\times$ & \scorebox{89.9}
+    & \textbf{2.39}$\times$ & \scorebox{37.1}
+    & 2.69$\times$ & \scorebox{25.1} \\
+  & LLMLingua-2
+    & 0.88$\times$ & \scorebox{50.2}
+    & 0.95$\times$ & \scorebox{26.0}
+    & 1.11$\times$ & \scorebox{51.7}
+    & 1.35$\times$ & \scorebox{86.4}
+    & 1.19$\times$ & \scorebox{37.3}
+    & 1.64$\times$ & \scorebox{27.8} \\
+  & LongLLMLingua
+    & 0.48$\times$ & \scorebox{48.8}
+    & 0.48$\times$ & \scorebox{26.7}
+    & 0.46$\times$ & \scorebox{48.8}
+    & 0.75$\times$ & \scorebox{88.8}
+    & 0.46$\times$ & \scorebox{36.0}
+    & 0.47$\times$ & \scorebox{24.1} \\
+  & SnapKV
+    & 0.91$\times$ & \scorebox{49.6}
+    & 0.93$\times$ & \scorebox{26.1}
+    & 0.91$\times$ & \scorebox{48.8}
+    & 0.93$\times$ & \scorebox{87.6}
+    & 0.90$\times$ & \scorebox{35.9}
+    & 0.92$\times$ & \scorebox{24.3} \\
+  & StreamingLLM
+    & 1.05$\times$ & \scorebox{49.0}
+    & 1.03$\times$ & \scorebox{26.0}
+    & 1.09$\times$ & \scorebox{50.4}
+    & 1.06$\times$ & \scorebox{87.0}
+    & 1.08$\times$ & \scorebox{35.6}
+    & 1.05$\times$ & \scorebox{28.3} \\
+  & \textbf{AtFree (Ours)}
+    & \textbf{2.61}$\times$ & \scorebox{48.2}
+    & \textbf{3.82}$\times$ & \scorebox{26.5}
+    & \textbf{2.18}$\times$ & \scorebox{51.3}
+    & \textbf{4.18}$\times$ & \scorebox{89.2}
+    & 2.30$\times$ & \scorebox{37.0}
+    & \textbf{5.95}$\times$ & \scorebox{30.4} \\
+  \bottomrule
+  \end{tabular*}
+\caption{LongBench results under the shared quality-constrained sweep protocol. TTFT-S is end-to-end speedup over Full Prompt, and F1 and R-L are percentages. Shading marks empirical feasibility at Score-Ret~$\geq95$. Bold marks the largest observed TTFT-S among empirically feasible compressed methods per backbone--dataset pair. $\ddagger$~In-domain training dataset. $\dagger$~Excluded due to degenerate Full Prompt performance (R-L=7.2). $\S$~No feasible evaluated point.}
+\label{tab:main_retrieval}
+  \endgroup
+\end{table*}

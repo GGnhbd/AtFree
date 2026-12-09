@@ -1,0 +1,165 @@
+% =============================================================
+% main_table_global_aaai.tex  —  AAAI-friendly Table 2: Supplementary Tasks
+% Datasets: NarrativeQA | QMSum | Qasper | MultiNews
+% Bold = highest feasible TTFT-S per column (excluding Full Prompt)
+% Feasibility criterion: F1-Ret >= 95
+% MultiNews Mistral-7B: BGE(1.75x,98.7%)* LLMLingua2(1.99x,92.7%) LongLLM(0.85x,98.9%)*
+%                        SnapKV(0.95x,99.3%)* StreamingLLM(1.22x,100%)* AtFree(1.12x,99.8%)*
+%                        Best feasible TTFT-S = StreamingLLM 1.22x
+% =============================================================
+\begin{table*}[t]
+  \centering
+  \setlength{\tabcolsep}{2.6pt}
+  \scriptsize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll rr rr rr rr@{}}
+  \toprule
+  & & \multicolumn{2}{c}{\textbf{NarrativeQA}}
+    & \multicolumn{2}{c}{\textbf{QMSum}}
+    & \multicolumn{2}{c}{\textbf{Qasper}$^\ddagger$}
+    & \multicolumn{2}{c}{\textbf{MultiNews}} \\
+  \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+  \textbf{Model} & \textbf{Method}
+    & TTFT-S & F1  & TTFT-S & R-L  & TTFT-S & F1  & TTFT-S & R-L \\
+  \midrule
+  % ── Qwen3-8B ─────────────────────────────────────────────────────
+  % NarrQA feasible: SnapKV(1.05x) → bold SnapKV
+  % QMSum  feasible: all → bold LLMLingua-2(1.86x)
+  % Qasper feasible: all → bold AtFree(1.31x)
+  % MNews  feasible: none (max ret=89.9%) → no bold, no shading
+  \multirow{7}{*}{\rotatebox[origin=c]{90}{\textbf{Qwen3-8B}}}
+  & Full Prompt
+    & 1.00$\times$ & \cellcolor{gray!15}30.7
+    & 1.00$\times$ & \cellcolor{gray!15}20.6
+    & 1.00$\times$ & \cellcolor{gray!15}48.3
+    & 1.00$\times$ & \cellcolor{gray!15}17.4 \\
+  & BGE
+    & 1.83$\times$ & 26.9
+    & 1.37$\times$ & \cellcolor{gray!15}20.2
+    & 1.08$\times$ & \cellcolor{gray!15}47.2
+    & 1.48$\times$ & 15.9 \\
+  & LLMLingua-2
+    & 1.20$\times$ & 26.3
+    & \textbf{1.86}$\times$ & \cellcolor{gray!15}19.8
+    & 1.15$\times$ & \cellcolor{gray!15}46.2
+    & 1.43$\times$ & 15.5 \\
+  & LongLLMLingua
+    & 0.42$\times$ & 27.6
+    & 0.51$\times$ & \cellcolor{gray!15}19.9
+    & 0.47$\times$ & \cellcolor{gray!15}49.1
+    & 0.53$\times$ & 15.8 \\
+  & SnapKV
+    & \textbf{1.05}$\times$ & \cellcolor{gray!15}30.7
+    & 1.05$\times$ & \cellcolor{gray!15}20.6
+    & 1.04$\times$ & \cellcolor{gray!15}48.3
+    & 1.05$\times$ & 16.2 \\
+  & StreamingLLM
+    & 1.06$\times$ & 27.4
+    & 1.06$\times$ & \cellcolor{gray!15}19.8
+    & 1.18$\times$ & \cellcolor{gray!15}46.6
+    & 1.32$\times$ & 15.8 \\
+  & \textbf{AtFree (Ours)}
+    & 2.54$\times$ & 27.0
+    & 1.63$\times$ & \cellcolor{gray!15}19.9
+    & \textbf{1.31}$\times$ & \cellcolor{gray!15}46.7
+    & \textbf{1.08}$\times$ & \cellcolor{gray!15}16.9 \\
+  \midrule
+  % ── Llama-3.1-8B ─────────────────────────────────────────────────
+  % NarrQA feasible: all → bold AtFree(9.67x)
+  % QMSum  feasible: all → bold LLMLingua-2(2.08x)
+  % Qasper feasible: all → bold BGE(1.20x)
+  % MNews  feasible: none (max ret=92.8%) → no bold, no shading
+  \multirow{7}{*}{\rotatebox[origin=c]{90}{\textbf{Llama-3.1-8B}}}
+  & Full Prompt
+    & 1.00$\times$ & \cellcolor{gray!15}21.0
+    & 1.00$\times$ & \cellcolor{gray!15}21.5
+    & 1.00$\times$ & \cellcolor{gray!15}46.1
+    & 1.00$\times$ & 18.6 \\
+  & BGE
+    & 3.31$\times$ & \cellcolor{gray!15}21.3
+    & 1.39$\times$ & \cellcolor{gray!15}21.6
+    & \textbf{1.20}$\times$ & \cellcolor{gray!15}46.5
+    & 1.63$\times$ & 17.0 \\
+  & LLMLingua-2
+    & 3.28$\times$ & \cellcolor{gray!15}21.0
+    & 2.08$\times$ & 20.0
+    & 1.01$\times$ & \cellcolor{gray!15}46.0
+    & 1.29$\times$ & 16.4 \\
+  & LongLLMLingua
+    & 0.61$\times$ & \cellcolor{gray!15}21.3
+    & 0.51$\times$ & 20.2
+    & 0.47$\times$ & \cellcolor{gray!15}46.4
+    & 0.61$\times$ & 16.8 \\
+  & SnapKV
+    & 0.46$\times$ & \cellcolor{gray!15}21.1
+    & 0.83$\times$ & \cellcolor{gray!15}20.6
+    & 0.83$\times$ & \cellcolor{gray!15}45.2
+    & 0.89$\times$ & 17.2 \\
+  & StreamingLLM
+    & 1.04$\times$ & \cellcolor{gray!15}20.7
+    & 1.03$\times$ & \cellcolor{gray!15}21.0
+    & 1.14$\times$ & \cellcolor{gray!15}45.3
+    & 1.30$\times$ & 17.2 \\
+  & \textbf{AtFree (Ours)}
+    & \textbf{9.67}$\times$ & \cellcolor{gray!15}22.1
+    & \textbf{1.79}$\times$ & \cellcolor{gray!15}20.9
+    & 0.95$\times$ & \cellcolor{gray!15}44.9
+    & 1.11$\times$ & 16.8 \\
+  \midrule
+  % ── Mistral-7B ───────────────────────────────────────────────────
+  % NarrQA feasible: LongLLMLingua(0.39x,95.6%) SnapKV(0.93x,95.3%) → bold SnapKV
+  % QMSum  feasible: all → bold AtFree(1.81x)
+  % Qasper feasible: all → bold BGE(1.41x)
+  % MNews  feasible: BGE(1.75x,98.7%) LongLLM(0.85x,98.9%) SnapKV(0.95x,99.3%)
+  %                  StreamingLLM(1.22x,100.0%) AtFree(1.12x,99.8%)
+  %                  LLMLingua-2(1.99x,92.7%) NOT feasible
+  %                  Best feasible TTFT-S = StreamingLLM 1.22x → bold StreamingLLM
+  \multirow{7}{*}{\rotatebox[origin=c]{90}{\textbf{Mistral-7B}}}
+  & Full Prompt
+    & 1.00$\times$ & \cellcolor{gray!15}29.7
+    & 1.00$\times$ & \cellcolor{gray!15}21.8
+    & 1.00$\times$ & \cellcolor{gray!15}39.0
+    & 1.00$\times$ & \cellcolor{gray!15}16.7 \\
+  & BGE
+    & 1.38$\times$ & 26.3
+    & 1.63$\times$ & \cellcolor{gray!15}21.4
+    & \textbf{1.41}$\times$ & \cellcolor{gray!15}38.0
+    & \textbf{1.75}$\times$ & \cellcolor{gray!15}16.4 \\
+  & LLMLingua-2
+    & 1.24$\times$ & 27.4
+    & 1.70$\times$ & 20.6
+    & 1.03$\times$ & \cellcolor{gray!15}38.4
+    & 1.99$\times$ & 14.4 \\
+  & LongLLMLingua
+    & 0.39$\times$ & \cellcolor{gray!15}28.4
+    & 0.53$\times$ & \cellcolor{gray!15}21.2
+    & 0.49$\times$ & \cellcolor{gray!15}38.9
+    & 0.85$\times$ & 15.0 \\
+  & SnapKV
+    & \textbf{0.93}$\times$ & \cellcolor{gray!15}28.3
+    & 0.97$\times$ & \cellcolor{gray!15}21.5
+    & 0.97$\times$ & \cellcolor{gray!15}37.3
+    & 0.95$\times$ & \cellcolor{gray!15}16.2 \\
+  & StreamingLLM
+    & 1.01$\times$ & 27.0
+    & 1.08$\times$ & \cellcolor{gray!15}21.0
+    & 1.23$\times$ & \cellcolor{gray!15}37.2
+    & 1.22$\times$ & 14.9 \\
+  & \textbf{AtFree (Ours)}
+    & 1.74$\times$ & 26.4
+    & \textbf{1.81}$\times$ & \cellcolor{gray!15}20.7
+    & 1.01$\times$ & \cellcolor{gray!15}38.3
+    & 1.12$\times$ & \cellcolor{gray!15}16.8 \\
+  \bottomrule
+  \end{tabular*}
+  \caption{Supplementary results on additional LongBench datasets.
+For each method--backbone--dataset setting, we report the fastest
+evaluated operating point satisfying
+$\mathrm{Score\text{-}Ret}\geq95$; when no evaluated point is feasible,
+we report the highest-score evaluated point. F1 denotes absolute token-F1 (\%); R-L denotes ROUGE-L (\%),
+the official LongBench metric for QMSum and MultiNews. Shading marks feasible entries. Bold denotes the
+fastest feasible compressed method within each backbone--dataset
+block; no entry is bolded when no compressed method is feasible.
+Qasper is included in the AtFree selector-training set (in-domain);
+the remaining datasets are evaluation-only.}
+  \label{tab:main_global}
+\end{table*}

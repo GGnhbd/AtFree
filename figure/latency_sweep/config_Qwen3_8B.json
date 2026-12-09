@@ -1,0 +1,195 @@
+{
+  "description": "AtFree Table 2 latency sweep config for Qwen3-8B, restricted to HotpotQA and TriviaQA.",
+  "protocol_version": "v1.0",
+  "source": "Extracted from outputs/baseline_compare for Table 2 datasets only",
+  "target_model": {
+    "name": "Qwen3-8B",
+    "hf_model": "Qwen/Qwen3-8B",
+    "dtype": "bfloat16",
+    "attention_backend": "flash_attention_2",
+    "max_context_length": 32768,
+    "batch_size": 1,
+    "decoding": "greedy",
+    "max_new_tokens_for_latency": 128,
+    "prompt_template": "longbench_official",
+    "chat_template_mode": "user_only"
+  },
+  "datasets": {
+    "hotpotqa": {
+      "enabled": true,
+      "source_path": "data/longbench_atfree_baseline/hotpotqa/grouped_hotpotqa_budget1.jsonl",
+      "baseline_compare_full_prompt": "outputs/baseline_compare/full_prompt/Qwen3-8B/hotpotqa/summary.json",
+      "stage1_features_path": null
+    },
+    "triviaqa": {
+      "enabled": true,
+      "source_path": "data/longbench_atfree_baseline/triviaqa/grouped_triviaqa_budget1.jsonl",
+      "baseline_compare_full_prompt": "outputs/baseline_compare/full_prompt/Qwen3-8B/triviaqa/summary.json",
+      "stage1_features_path": null
+    }
+  },
+  "methods": {
+    "full_prompt": {
+      "enabled": true,
+      "description": "Uncompressed Full Prompt reference",
+      "budget_ratio": 1.0,
+      "per_dataset_budget": {
+        "hotpotqa": {
+          "budget_ratio": 1.0,
+          "source_path": "outputs/baseline_compare/full_prompt/Qwen3-8B/hotpotqa/summary.json"
+        },
+        "triviaqa": {
+          "budget_ratio": 1.0,
+          "source_path": "outputs/baseline_compare/full_prompt/Qwen3-8B/triviaqa/summary.json"
+        }
+      }
+    },
+    "bge": {
+      "enabled": true,
+      "description": "BGE retrieval baseline",
+      "bge_model": "BAAI/bge-base-en-v1.5",
+      "bge_batch_size": 32,
+      "bge_max_length": 512,
+      "per_dataset_budget": {
+        "hotpotqa": {
+          "budget_ratio": 0.3,
+          "token_f1": 0.5967856585464344,
+          "source_path": "outputs/baseline_compare/baselines_longbench/Qwen3-8B/hotpotqa/bge_b0.3/summary.json"
+        },
+        "triviaqa": {
+          "budget_ratio": 0.2,
+          "token_f1": 0.8588253968253968,
+          "source_path": "outputs/baseline_compare/baselines_longbench/Qwen3-8B/triviaqa/bge_b0.2/summary.json"
+        }
+      }
+    },
+    "llmlingua2": {
+      "enabled": true,
+      "description": "LLMLingua-2 baseline",
+      "aux_model": "microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
+      "aux_device": "cuda",
+      "per_dataset_budget": {
+        "hotpotqa": {
+          "budget_ratio": 0.8,
+          "token_f1": 0.6053600587321175,
+          "source_path": "outputs/baseline_compare/baselines_longbench/Qwen3-8B/hotpotqa/llmlingua2_b0.8/summary.json"
+        },
+        "triviaqa": {
+          "budget_ratio": 0.1,
+          "token_f1": 0.8650793650793651,
+          "source_path": "outputs/baseline_compare/baselines_longbench/Qwen3-8B/triviaqa/llmlingua2_b0.10/summary.json"
+        }
+      }
+    },
+    "longllmlingua": {
+      "enabled": true,
+      "description": "LongLLMLingua baseline",
+      "aux_device": "cuda",
+      "per_dataset_budget": {
+        "hotpotqa": {
+          "budget_ratio": 1.0,
+          "source_path": "outputs/baseline_compare/baselines_longbench/Qwen3-8B/hotpotqa/longllmlingua_b1.0/summary.json"
+        },
+        "triviaqa": {
+          "budget_ratio": 0.1,
+          "source_path": "outputs/baseline_compare/baselines_longbench/Qwen3-8B/triviaqa/longllmlingua_b0.1/summary.json"
+        }
+      }
+    },
+    "snapkv": {
+      "enabled": true,
+      "description": "SnapKV KV-cache compression baseline",
+      "attention_backend": "flash_attention_2",
+      "per_dataset_budget": {
+        "hotpotqa": {
+          "budget_ratio": 0.4,
+          "source_path": "outputs/baseline_compare/baselines_longbench/Qwen3-8B/hotpotqa/snapkv_b0.4/summary.json"
+        },
+        "triviaqa": {
+          "budget_ratio": 0.1,
+          "token_f1": 0.8782063492063492,
+          "source_path": "outputs/baseline_compare/baselines_longbench/Qwen3-8B/triviaqa/snapkv_b0.10/summary.json"
+        }
+      }
+    },
+    "streamingllm": {
+      "enabled": true,
+      "description": "StreamingLLM baseline",
+      "sink_size": 4,
+      "per_dataset_budget": {
+        "hotpotqa": {
+          "budget_ratio": 0.9,
+          "token_f1": 0.5920853989677519,
+          "source_path": "outputs/baseline_compare/baselines_longbench/Qwen3-8B/hotpotqa/streamingllm_b0.9/summary.json"
+        },
+        "triviaqa": {
+          "budget_ratio": 0.1,
+          "token_f1": 0.8600396825396825,
+          "source_path": "outputs/baseline_compare/baselines_longbench/Qwen3-8B/triviaqa/streamingllm_b0.10/summary.json"
+        }
+      }
+    },
+    "atfree": {
+      "enabled": true,
+      "description": "AtFree two-stage method",
+      "stage1_keep_ratio": 0.7,
+      "stage1_model": "models/stage1/stage1_ranker_coarse_gain.txt",
+      "stage2_model": "models/stage2/stage2_local_span_policy_dev.txt",
+      "per_dataset_budget": {
+        "hotpotqa": {
+          "budget_ratio": 0.3,
+          "token_f1": 0.6097412005265266,
+          "source_path": "outputs/baseline_compare/atfree_longbench/Qwen3-8B/hotpotqa/fb0.3/summary.json"
+        },
+        "triviaqa": {
+          "budget_ratio": 0.1,
+          "token_f1": 0.8654126984126984,
+          "source_path": "outputs/baseline_compare/atfree_longbench/Qwen3-8B/triviaqa/fb0.1/summary.json"
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "num_passes": 3,
+    "num_warmup_samples": 5,
+    "batch_size": 1,
+    "sample_order": "fixed_same_order_for_all_methods_and_passes",
+    "cooldown_seconds": 5,
+    "max_new_tokens_for_ttft": 128,
+    "use_cuda_synchronize": true,
+    "ttft_speedup_aggregation": "ratio_of_dataset_level_mean_e2e_ttft",
+    "pass_method_orders": [
+      [
+        "full_prompt",
+        "bge",
+        "llmlingua2",
+        "snapkv",
+        "streamingllm",
+        "atfree"
+      ],
+      [
+        "atfree",
+        "streamingllm",
+        "snapkv",
+        "llmlingua2",
+        "bge",
+        "full_prompt"
+      ],
+      [
+        "bge",
+        "full_prompt",
+        "atfree",
+        "snapkv",
+        "streamingllm",
+        "llmlingua2"
+      ]
+    ]
+  },
+  "environment": {
+    "OMP_NUM_THREADS": "8",
+    "MKL_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "8",
+    "NUMEXPR_NUM_THREADS": "8",
+    "TOKENIZERS_PARALLELISM": "false"
+  }
+}

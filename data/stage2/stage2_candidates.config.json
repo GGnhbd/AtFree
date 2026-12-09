@@ -1,0 +1,42 @@
+{
+  "budget_ratio": 1.0,
+  "max_span_tokens": 384.0,
+  "max_order_gap": 2,
+  "anchor_top_m": 8,
+  "shortlist": {
+    "single": 4,
+    "sliding": 4,
+    "anchor": 2,
+    "total": 9
+  },
+  "adaptive_shortlist_min_total": 12,
+  "adaptive_shortlist_max_total": 24,
+  "hard_negatives_per_step": 5,
+  "max_steps_per_conversation": 64,
+  "max_abs_advantage": 8.0,
+  "positive_margin_floor": 0.05,
+  "fallback": {
+    "min_selected_token_ratio": 0.42,
+    "min_avg_margin": 0.02,
+    "min_fragments_for_margin": 3
+  },
+  "answer_overlap_weight": 1.5,
+  "selection_pre_score_weight": 0.26,
+  "selection_query_coverage_weight": 0.58,
+  "selection_signature_novelty_weight": 0.3,
+  "selection_reasoning_gap_weight": 0.22,
+  "selection_cross_doc_weight": 0.18,
+  "selection_redundancy_penalty": 0.55,
+  "selection_cost_penalty": 0.34,
+  "selection_min_marginal_utility": -0.15,
+  "musique_shortlist_total_cap": 10,
+  "negative_min_query_overlap": 0.03,
+  "negative_min_stage1_score": 0.05,
+  "negative_min_pre_score": 0.15,
+  "negative_min_signature_novelty": 0.2,
+  "negative_max_cross_block_dup_ratio": 0.92,
+  "negative_max_overlap_with_positive": 0.8,
+  "negative_max_pair_dup_jaccard": 0.88,
+  "profile_routing_enabled": true,
+  "llama_2wikimqa_execution_profile": "lightweight_stage2"
+}

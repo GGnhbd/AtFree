@@ -1,0 +1,4 @@
+# CPU selector and ranker training; no target LLM required.
+numpy==2.2.6
+lightgbm==4.6.0
+scikit-learn==1.5.2

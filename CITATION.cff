@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated AtFree paper."
+title: "AtFree: Evidence Selection Before Prefill for Long-Context LLM Inference"
+type: software
+license: MIT
+authors:
+  - family-names: Li
+    given-names: Quan
+  - family-names: Cui
+    given-names: Qimei
+  - family-names: Lyu
+    given-names: Xinchen
+  - family-names: Nan
+    given-names: Guoshun
+  - family-names: Tao
+    given-names: Xiaofeng
+  - family-names: Zhang
+    given-names: Xinchen
+preferred-citation:
+  type: conference-paper
+  title: "AtFree: Evidence Selection Before Prefill for Long-Context LLM Inference"
+  authors:
+    - family-names: Li
+      given-names: Quan
+    - family-names: Cui
+      given-names: Qimei
+    - family-names: Lyu
+      given-names: Xinchen
+    - family-names: Nan
+      given-names: Guoshun
+    - family-names: Tao
+      given-names: Xiaofeng
+    - family-names: Zhang
+      given-names: Xinchen
+  conference:
+    name: "AAAI Conference on Artificial Intelligence (AAAI-27)"
+  year: 2027
