@@ -71,7 +71,7 @@ Evaluation adapters are provided in `eval/baseline_eval/`. Obtain the upstream i
 |LLMLingua-2 / LongLLMLingua|[LLMLingua](https://github.com/microsoft/LLMLingua)|`evaluate_llmlingua.py`|
 |Provence|[BERGEN](https://github.com/naver/bergen), [Provence model](https://huggingface.co/naver/provence-reranker-debertav3-v1)|`evaluate_provence.py`|
 |RECOMP|[RECOMP](https://github.com/carriex/recomp), [extractive model](https://huggingface.co/fangyuan/nq_extractive_compressor)|`evaluate_recomp.py`|
-|SnapKV|[SnapKV](https://github.com/FasterDecoding/SnapKV)|`evaluate\_snapkv_baseline.py`|
+|SnapKV|[SnapKV](https://github.com/FasterDecoding/SnapKV)|`evaluate_snapkv_baseline.py`|
 |StreamingLLM|[StreamingLLM](https://github.com/mit-han-lab/streaming-llm)|`evaluate_streamingllm_baseline.py`|
 |RAM|[RAM](https://github.com/Twilightaaa/RAM)|`evaluate_ram.py`|
 
