@@ -6,7 +6,7 @@ AAAI 2027
 
 AtFree selects evidence before LLM prefill using two lightweight LightGBM rankers for chunk filtering and span scoring, followed by budget-aware evidence composition. Selection runs on CPU without accessing the target LLM's attention states or updating its parameters.
 
-!\[AtFree architecture](assets/framework.png)
+![AtFree architecture](./assets/framework.png)
 
 ## Installation
 
